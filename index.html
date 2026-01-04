@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plantão Notícia Piracicaba</title>
+    <!-- Link para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --vermelho-plantao: #ce0000;
+            --preto-fundo: #0a0a0a;
+            --cinza-card: #1a1a1a;
+            --branco: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--preto-fundo);
+            color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        /* --- INTRO DE JORNALISMO --- */
+        #intro {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #ce0000 0%, #000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            color: white;
+            text-align: center;
+        }
+
+        .intro-texto {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            animation: zoomIn 1.5s ease-out;
+        }
+
+        .intro-sub {
+            font-size: 1.2rem;
+            background: white;
+            color: black;
+            padding: 5px 20px;
+            margin-top: 10px;
+            animation: slideLeft 1s forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        @keyframes slideLeft {
+            from { transform: translateX(100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        header {
+            background: var(--vermelho-plantao);
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .patrocinio-topo {
+            background: #fff;
+            color: #000;
+            padding: 5px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .container { padding: 15px; }
+
+        h2 {
+            border-left: 6px solid var(--vermelho-plantao);
+            padding-left: 15px;
+            margin: 30px 0 15px 0;
+            text-transform: uppercase;
+        }
+
+        /* Categorias (Mini Menu Interno) */
+        .categorias-menu {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .cat-item {
+            background: #333;
+            padding: 8px 15px;
+            border-radius: 20px;
+            white-space: nowrap;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .cat-item:hover { background: var(--vermelho-plantao); }
+
+        /* Grids de Conteúdo */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--cinza-card);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card img { width: 100%; height: 180px; object-fit: cover; }
+        
+        .card-info { padding: 15px; }
+
+        .btn-play {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Etapa 3 - Escritas */
+        .card-texto {
+            border-left: 1px solid #333;
+            padding: 15px;
+            background: #fff;
+            color: #222;
+        }
+
+        /* Patrocínio Rodapé */
+        footer {
+            margin-top: 50px;
+            padding: 40px 20px;
+            background: #111;
+            text-align: center;
+        }
+
+        .banner-ads {
+            width: 100%;
+            max-width: 728px;
+            height: 90px;
+            background: #222;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed #555;
+        }
+
+        /* Esconder conteúdo até a intro acabar */
+        #main-content { display: none; }
+    </style>
+</head>
+<body>
+
+    <!-- 1. INTRO DE JORNALISMO -->
+    <div id="intro">
+        <div class="intro-texto">Plantão Notícia</div>
+        <div class="intro-sub">PIRACICABA E REGIÃO</div>
+        <p style="margin-top: 20px;"><i class="fas fa-spinner fa-spin"></i> Conectando informações...</p>
+    </div>
+
+    <div id="main-content">
+        <!-- Espaço Patrocínio -->
+        <div class="patrocinio-topo">
+            ANUNCIE AQUI: (19) 9999-9999
+        </div>
+
+        <header>
+            <h1 style="margin:0; font-size: 1.5rem;">PLANTÃO PIRACICABA</h1>
+        </header>
+
+        <div class="container">
+
+            <!-- ETAPA 1: VÍDEOS -->
+            <section id="etapa1">
+                <h2><i class="fas fa-play-circle"></i> Etapa 1: Vídeos Play</h2>
+                <div class="categorias-menu">
+                    <span class="cat-item">Policial</span>
+                    <span class="cat-item">Política</span>
+                    <span class="cat-item">Esportes</span>
+                    <span class="cat-item">Geral</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1585829365234-781fcdcc4810?w=400" alt="Video">
+                        <i class="fas fa-play btn-play"></i>
+                        <div class="card-info">Giro Policial no Centro de Pira</div>
+                    </div>
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1471897488648-5eae4ac6686b?w=400" alt="Video">
+                        <i class="fas fa-play btn-play"></i>
+                        <div class="card-info">Entrevista com o Prefeito</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 2: FOTOS -->
+            <section id="etapa2">
+                <h2><i class="fas fa-camera"></i> Etapa 2: Fotos / Imagens</h2>
+                <div class="categorias-menu">
+                    <span class="cat-item">Eventos</span>
+                    <span class="cat-item">Trânsito</span>
+                    <span class="cat-item">Clima</span>
+                </div>
+                <div class="grid">
+                    <div class="card"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=400" alt="Foto"></div>
+                    <div class="card"><img src="https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c?w=400" alt="Foto"></div>
+                    <div class="card"><img src="https://images.unsplash.com/photo-1516738901171-8eb4fc13bd20?w=400" alt="Foto"></div>
+                </div>
+            </section>
+
+            <!-- ETAPA 3: ESCRITAS -->
+            <section id="etapa3">
+                <h2><i class="fas fa-file-alt"></i> Etapa 3: Notícias Escritas</h2>
+                <div class="categorias-menu">
+                    <span class="cat-item">Últimas Notícias</span>
+                    <span class="cat-item">Opinião</span>
+                    <span class="cat-item">Utilidade Pública</span>
+                </div>
+                <div class="grid">
+                    <div class="card-texto">
+                        <h3>Aumento na tarifa de ônibus é discutido na Câmara</h3>
+                        <p>Vereadores se reúnem hoje para votar o novo projeto de lei...</p>
+                        <small>Há 10 minutos</small>
+                    </div>
+                    <div class="card-texto">
+                        <h3>Vagas de emprego no PAT de Piracicaba</h3>
+                        <p>São mais de 50 vagas abertas para diversas áreas técnicas...</p>
+                        <small>Há 2 horas</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ETAPA 4: MISTO -->
+            <section id="etapa4">
+                <h2><i class="fas fa-photo-video"></i> Etapa 4: Vídeos + Fotos</h2>
+                <div class="categorias-menu">
+                    <span class="cat-item">Especiais</span>
+                    <span class="cat-item">Cobertura Festa das Nações</span>
+                </div>
+                <div class="grid">
+                    <div class="card">
+                        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=400" alt="Misto">
+                        <div style="position:absolute; top:10px; right:10px; background:red; padding:2px 8px; border-radius:5px;">VÍDEO + FOTOS</div>
+                        <div class="card-info">Resumo da Semana em Imagens e Áudio</div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- ESPAÇO PATROCÍNIO RODAPÉ -->
+        <footer>
+            <div class="banner-ads">
+                PATROCINADOR MASTER - SUA LOGO AQUI
+            </div>
+            <p>© 2024 Plantão Notícia Piracicaba. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Lógica para remover a Intro e mostrar o site após 4 segundos
+        setTimeout(function() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+        }, 4000); // 4000 milissegundos = 4 segundos
+    </script>
+
+</body>
+</html>
